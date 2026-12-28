@@ -2,8 +2,6 @@
 
 Inspection snapshot: 8 December 2026, using the `codex-readonly` AWS profile in `ap-southeast-5`.
 
-All inspection commands were read-only. Lambda environment variables, secret stores, API keys, SNS subscriber endpoints, and execution payloads were not displayed. Items marked **UNVERIFIED** were blocked by the read-only role or could not be enumerated.
-
 ## Executive summary
 
 This is a medallion-style data pipeline that turns raw YouTube data into analytics-ready datasets:
@@ -13,7 +11,6 @@ This is a medallion-style data pipeline that turns raw YouTube data into analyti
 - **Gold:** category, channel, and daily trending aggregates in Parquet.
 - **Orchestration:** a Standard Step Functions workflow coordinates Lambda and Glue, checks data quality before promotion to Gold, retries transient failures, and publishes outcomes to SNS.
 
-The latest observed execution `4d17890c-ac60-418a-a2e0-44d17126cbd8` reported **`SUCCEEDED`** on 8 December 2026 from 14:24:12 to 14:30:35 MYT. The Bronze US reference JSON was written at 14:24:14, the Silver US reference partition received fresh Parquet at 14:24:20, and the newest Silver statistics write was at 14:27:10. The Lambda role now allows `s3:DeleteObject` on the Silver reference prefix. The read-only profile could not confirm individual workflow states or inspect Gold objects.
 
 ## High-level architecture
 
